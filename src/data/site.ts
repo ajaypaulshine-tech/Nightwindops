@@ -2,7 +2,9 @@
 export const COMPANY = {
   name: "NightWind Ops",
   phone: "+91 8075943640",
-  email: "nightwindops@gmail.com",
+  email: "contact@nightwindops.com",
+  /** Web3Forms access key for the contact form (web3forms.com). While empty, the form opens the visitor's email app. */
+  formKey: "d3ff6081-0a97-4d1a-947f-4c6182b6293f",
   discord: "https://discord.gg/nightwindops",
 };
 

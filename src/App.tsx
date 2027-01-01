@@ -38,9 +38,9 @@ export default function App() {
   }, []);
 
   return (
-    <div className="font-sans antialiased">
+    <div className="flex min-h-svh flex-col font-sans antialiased">
       <Header key={`header-${visit}`} path={path} />
-      <main key={visit} tabIndex={-1} className="outline-none">
+      <main key={visit} tabIndex={-1} className="min-w-0 flex-1 outline-none">
         <Page />
       </main>
       <Footer />
