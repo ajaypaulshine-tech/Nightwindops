@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import Fade from "../components/Fade";
 import { COMPANY, INTERESTS } from "../data/site";
 
 const field =
@@ -30,7 +29,6 @@ export default function ContactPage() {
   };
 
   return (
-    <>
     <section className="pt-16 pb-28 md:pt-24">
       <div className="mx-auto w-[min(640px,100%-44px)]">
         <div className="text-center">
@@ -82,7 +80,5 @@ export default function ContactPage() {
         </p>
       </div>
     </section>
-      <Fade to="fog" />
-    </>
   );
 }

@@ -1,20 +1,13 @@
 import Accounts from "../components/Accounts";
 import CallToAction from "../components/CallToAction";
-import Fade from "../components/Fade";
 import Laptop from "../components/Laptop";
-import Daybreak from "../components/Daybreak";
 import Links from "../components/Links";
 import { BOOKS_FEATURES } from "../data/site";
 
 export default function Books() {
   return (
     <>
-      <Daybreak
-        className="bg-fog pt-16 pb-16 text-center md:pt-24 md:pb-24"
-        light="teal"
-        title="Accounts, without the chasing."
-        text="Sales, purchases, banking and stock, all posting to the same ledger."
-      >
+      <section className="overflow-hidden bg-fog pt-16 pb-16 text-center md:pt-24 md:pb-24">
         <div className="wrap">
           <p className="text-[21px] font-semibold text-teal">Accounting software</p>
           <h1 className="mt-2 text-[clamp(3rem,10vw,10rem)] leading-none tracking-[-0.05em]">STRATA-Books</h1>
@@ -24,12 +17,11 @@ export default function Books() {
         <div className="mx-auto mt-14 w-[min(1280px,100%-32px)] md:mt-20">
           <Laptop />
         </div>
-      </Daybreak>
+      </section>
 
       <Accounts />
 
-      <Fade to="night" />
-      <section className="bg-black py-[clamp(36px,5vw,72px)] text-center text-fog">
+      <section className="overflow-hidden bg-black pt-[clamp(88px,12vw,168px)] text-center text-fog">
         <div className="wrap">
           <div>
             <h2 className="display">Down to zero.</h2>
@@ -37,7 +29,7 @@ export default function Books() {
               Tick off the bank statement until the difference disappears.
             </p>
           </div>
-          <div data-rise="zoom" className="mx-auto mt-14 h-[260px] max-w-[1176px] overflow-hidden rounded-[20px] md:mt-20 md:h-[clamp(480px,42vw,660px)]">
+          <div data-rise="zoom" className="mx-auto mt-14 h-[260px] max-w-[1176px] overflow-hidden rounded-t-[20px] md:mt-20 md:h-[clamp(480px,42vw,660px)]">
             <img
               src="/strata/reconciliation.jpg"
               alt="STRATA-Books bank reconciliation with a difference of zero"
@@ -47,8 +39,6 @@ export default function Books() {
           </div>
         </div>
       </section>
-
-      <Fade from="night" />
 
       <section id="features" className="section-y">
         <div className="wrap">
@@ -71,7 +61,6 @@ export default function Books() {
         </div>
       </section>
 
-      <Fade to="fog" />
       <div className="bg-fog">
         <CallToAction
           title="See it with your numbers."

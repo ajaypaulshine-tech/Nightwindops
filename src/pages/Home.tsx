@@ -1,15 +1,38 @@
 import CallToAction from "../components/CallToAction";
-import Fade from "../components/Fade";
 import Laptop from "../components/Laptop";
 import Links from "../components/Links";
-import Opening from "../components/Opening";
 import PulseStage from "../components/PulseStage";
+import ScrollText from "../components/ScrollText";
 import { CLIENTS, SECTORS } from "../data/site";
 
 export default function Home() {
   return (
     <>
-      <Opening />
+      <section className="relative min-h-[calc(100svh-68px)] overflow-hidden bg-[#030d1e] text-center text-fog">
+        <img
+          src="/night-wind.jpg"
+          alt=""
+          width={2880}
+          height={1728}
+          className="settle absolute inset-0 size-full object-cover object-[78%_100%]"
+        />
+        <div className="wrap relative pt-[clamp(56px,9svh,120px)] pb-[46svh]">
+          <h1 className="text-[clamp(3rem,8.4vw,9rem)] leading-[1.02] tracking-[-0.045em]">Intelligence, secured.</h1>
+          <p className="lead mx-auto mt-5 mb-7 max-w-[56rem] text-[#c3d3e2]">
+            AI solutions and cyber security for growing businesses.
+          </p>
+          <Links dark primary={["Talk to us", "/contact/"]} secondary={["See what we make", "#work"]} />
+        </div>
+      </section>
+
+      <section id="vision" className="section-y">
+        <div className="wrap">
+          <h2 className="text-[21px] font-semibold text-teal">Our vision</h2>
+          <ScrollText className="mt-4 text-[clamp(1.9rem,4.8vw,5.25rem)] leading-[1.12] font-semibold tracking-[-0.035em]">
+            Every business should have intelligent software it can trust. So we build the two together. AI that does useful work, and the security to stand behind it.
+          </ScrollText>
+        </div>
+      </section>
 
       <section id="work" className="pb-5">
         <h2 className="sr-only">What we make</h2>
@@ -96,7 +119,6 @@ export default function Home() {
         </div>
       </section>
 
-      <Fade to="fog" />
       <div className="bg-fog">
         <CallToAction title="Let’s build it." text="Tell us what you run today and what you wish it did." label="Talk to us" />
       </div>

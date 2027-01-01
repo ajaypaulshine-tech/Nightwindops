@@ -1,6 +1,4 @@
 import CallToAction from "../components/CallToAction";
-import Daybreak from "../components/Daybreak";
-import Fade from "../components/Fade";
 import Links from "../components/Links";
 import Steps from "../components/Steps";
 import { COMPANY, ENGAGEMENT, SECURITY } from "../data/site";
@@ -29,8 +27,8 @@ function ExampleFinding() {
             </div>
           ))}
         </dl>
-        <figcaption className="mt-7 text-sm text-ink-2">Example finding, for illustration.</figcaption>
       </div>
+      <figcaption className="sr-only">An illustrative report finding</figcaption>
     </figure>
   );
 }
@@ -38,12 +36,7 @@ function ExampleFinding() {
 export default function CyberSecurity() {
   return (
     <>
-      <Daybreak
-        className="bg-[#061a2b] pt-20 text-center text-fog md:pt-28"
-        light="blue"
-        title="Before, during and after."
-        text="We look for the way in before someone else does, keep watch while you work, and step in when something goes wrong."
-      >
+      <section className="bg-[#061a2b] pt-20 text-center text-fog md:pt-28">
         <div className="wrap">
           <p className="text-[21px] font-semibold text-teal-light">Cyber Security</p>
           <h1 className="mt-3 text-[clamp(3rem,8.4vw,9rem)] leading-[1.02] tracking-[-0.045em]">We break in. So others can’t.</h1>
@@ -55,11 +48,15 @@ export default function CyberSecurity() {
             <ExampleFinding />
           </div>
         </div>
-      </Daybreak>
+      </section>
+      <p className="bg-white pt-5 text-center text-sm text-ink-2">Example finding, for illustration.</p>
 
-      <section id="services" className="pb-[clamp(88px,12vw,168px)]">
+      <section id="services" className="section-y">
         <div className="wrap">
-          <div>
+          <div className="text-center">
+            <h2 className="display">Before, during and after.</h2>
+          </div>
+          <div className="mt-14 md:mt-20">
             {SECURITY.map((g) => (
               <div key={g.name}>
                 <div className="grid gap-x-12 gap-y-5 border-t border-line py-10 md:grid-cols-[4fr_7fr] md:py-14">
@@ -77,8 +74,6 @@ export default function CyberSecurity() {
         </div>
       </section>
 
-      <Fade to="fog" />
-      <div className="bg-fog">
       <Steps title="No surprises." steps={ENGAGEMENT} />
       <CallToAction
         title="Where would they get in?"
@@ -90,7 +85,6 @@ export default function CyberSecurity() {
         Work in security, or learning?{" "}
         <a href={COMPANY.discord} target="_blank" rel="noreferrer" className="text-teal hover:underline">Join our Discord</a>
       </p>
-      </div>
     </>
   );
 }

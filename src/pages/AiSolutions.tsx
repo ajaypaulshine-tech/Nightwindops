@@ -1,7 +1,5 @@
 import { ArrowUp } from "lucide-react";
 import CallToAction from "../components/CallToAction";
-import Daybreak from "../components/Daybreak";
-import Fade from "../components/Fade";
 import Links from "../components/Links";
 import Steps from "../components/Steps";
 import { AI_SOLUTIONS, APPS, PROJECT_STEPS } from "../data/site";
@@ -38,12 +36,7 @@ function PhoneAssistant() {
 export default function AiSolutions() {
   return (
     <>
-      <Daybreak
-        className="bg-[#dff3f2] pt-20 text-center md:pt-28"
-        light="teal"
-        title="Put AI to work."
-        text="On real tasks, with your data under your control."
-      >
+      <section className="overflow-hidden bg-[#dff3f2] pt-20 text-center md:pt-28">
         <div className="wrap">
           <p className="text-[21px] font-semibold text-teal-dark">AI &amp; Apps</p>
           <h1 className="mt-3 text-[clamp(3rem,8.4vw,9rem)] leading-[1.02] tracking-[-0.045em]">AI that knows your business.</h1>
@@ -51,14 +44,20 @@ export default function AiSolutions() {
             Assistants, automation and custom applications, built around the way you already work.
           </p>
           <Links primary={["Start a project", "/contact/?interest=ai"]} secondary={["See the apps", "#apps"]} />
-          <p className="mt-12 mb-4 text-sm text-[#3f5557] md:mt-16">Example of a custom assistant, for illustration.</p>
-          <PhoneAssistant />
+          <div className="mt-14 md:mt-20">
+            <PhoneAssistant />
+          </div>
         </div>
-      </Daybreak>
+      </section>
+      <p className="pt-5 text-center text-sm text-ink-2">Example of a custom assistant, for illustration.</p>
 
-      <section id="ai" className="pb-[clamp(88px,12vw,168px)]">
+      <section id="ai" className="section-y">
         <div className="wrap">
-          <div className="grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="text-center">
+            <h2 className="display">Put AI to work.</h2>
+            <p className="lead mx-auto mt-6 max-w-[34rem] text-ink-2">On real tasks, with your data under your control.</p>
+          </div>
+          <div className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2 md:mt-24 lg:grid-cols-3">
             {AI_SOLUTIONS.map(([name, text]) => (
               <div key={name}>
                 <h3 className="text-[26px] leading-tight tracking-[-0.03em]">{name}</h3>
@@ -69,8 +68,7 @@ export default function AiSolutions() {
         </div>
       </section>
 
-      <Fade to="night" />
-      <section id="apps" className="bg-black py-[clamp(36px,5vw,72px)] text-fog">
+      <section id="apps" className="section-y bg-black text-fog">
         <div className="wrap">
           <div className="text-center">
             <h2 className="display">Web. Mobile. Made to measure.</h2>
@@ -89,8 +87,6 @@ export default function AiSolutions() {
         </div>
       </section>
 
-      <Fade from="night" to="fog" />
-      <div className="bg-fog">
       <Steps title="From idea to everyday use." steps={PROJECT_STEPS} />
       <CallToAction
         title="What should it do?"
@@ -98,7 +94,6 @@ export default function AiSolutions() {
         label="Start a project"
         interest="ai"
       />
-      </div>
     </>
   );
 }

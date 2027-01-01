@@ -1,21 +1,13 @@
 import CallToAction from "../components/CallToAction";
-import Daybreak from "../components/Daybreak";
-import Fade from "../components/Fade";
 import Links from "../components/Links";
 import PulseStage from "../components/PulseStage";
+import ScrollText from "../components/ScrollText";
 import { PULSE_FEATURES } from "../data/site";
 
 export default function Pulse() {
   return (
     <>
-      <Daybreak
-        id="about"
-        className="dawn pt-16 text-center md:pt-24"
-        light="peach"
-        title="What is STRATA-Pulse?"
-        titleClass="text-[#a5482a]"
-        text="Your people tap the biometric device at the door. STRATA-Pulse turns every tap into hours, late arrivals and overtime, and keeps track of leave. No more adding up timesheets."
-      >
+      <section className="dawn overflow-hidden pt-16 text-center md:pt-24">
         <div className="wrap">
           <p className="text-[21px] font-semibold text-[#8a3a1f]">Time attendance software</p>
           <h1 className="mt-2 text-[clamp(3rem,10vw,10rem)] leading-none tracking-[-0.05em]">STRATA-Pulse</h1>
@@ -23,10 +15,18 @@ export default function Pulse() {
           <Links primary={["Book a demo", "/contact/?interest=pulse"]} secondary={["What is STRATA-Pulse?", "#about"]} />
         </div>
         <PulseStage />
-      </Daybreak>
+      </section>
 
-      <Fade to="peach" />
-      <section className="bg-[#ffd9bf] pt-[clamp(36px,5vw,72px)] pb-[clamp(130px,12vw,190px)] text-center">
+      <section id="about" className="section-y">
+        <div className="wrap">
+          <h2 className="text-[21px] font-semibold text-[#a5482a]">What is STRATA-Pulse?</h2>
+          <ScrollText className="mt-4 text-[clamp(1.9rem,4.4vw,4.75rem)] leading-[1.12] font-semibold tracking-[-0.035em]">
+            Your people tap the biometric device at the door. STRATA-Pulse turns every tap into hours, late arrivals and overtime, and keeps track of leave. No more adding up timesheets.
+          </ScrollText>
+        </div>
+      </section>
+
+      <section className="overflow-hidden bg-[#ffd9bf] pt-[clamp(88px,10vw,150px)] text-center">
         <div className="wrap">
           <div>
             <h2 className="display">Every tap, explained.</h2>
@@ -34,7 +34,7 @@ export default function Pulse() {
               Open anyone’s day. See the punches on one side, and the hours, lateness and overtime on the other.
             </p>
           </div>
-          <div data-rise="zoom" className="mx-auto mt-14 max-w-[1280px] overflow-hidden rounded-[20px] text-left shadow-[0_20px_60px_rgba(120,60,30,0.2)] md:mt-20">
+          <div data-rise="zoom" className="mx-auto mt-14 max-w-[1280px] overflow-hidden rounded-t-[20px] text-left shadow-[0_30px_80px_rgba(120,60,30,0.25)] md:mt-20">
             <img
               src="/attendance/day.jpg"
               width={2000}
@@ -46,8 +46,6 @@ export default function Pulse() {
           </div>
         </div>
       </section>
-
-      <Fade from="peach" />
 
       <section id="features" className="section-y">
         <div className="wrap">
@@ -65,7 +63,6 @@ export default function Pulse() {
         </div>
       </section>
 
-      <Fade to="fog" />
       <div className="bg-fog">
         <CallToAction
           title="Try it on your team."

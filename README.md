@@ -1,46 +1,20 @@
-# NightWind Ops website
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-The company website: Home, STRATA-Books, STRATA-Pulse, Cyber Security, AI & Apps and Contact.
-Built with React, Vite and Tailwind CSS.
+# Run and deploy your AI Studio app
 
-## Run it locally
+This contains everything you need to run your app locally.
 
-Needs Node.js 22 or newer.
+View your app in AI Studio: https://ai.studio/apps/2c494d01-4d73-418c-8918-7d30624c046c
 
-```sh
-npm ci
-npm run dev
-```
+## Run Locally
 
-Open http://localhost:3000.
+**Prerequisites:**  Node.js
 
-## Run it with Docker
 
-```sh
-docker build -t nightwindops-website .
-docker run --rm -p 8080:8080 nightwindops-website
-```
-
-Open http://localhost:8080. The container serves plain files with nginx and needs no environment variables.
-
-## Checks
-
-```sh
-npm run lint    # type check
-npm run build   # production build in dist/
-```
-
-## Where things are
-
-| Path | What it holds |
-|---|---|
-| `src/data/site.ts` | Contact details, menu, clients, features and services |
-| `src/pages/` | One file per page |
-| `src/components/` | Shared sections and the scroll transitions |
-| `src/motion.ts`, `src/router.ts` | Entrance animations and page changes |
-| `public/` | Logo, wallpaper and product screenshots (demo data) |
-| `index.html`, `*/index.html` | Title and description for each page |
-
-To add a page: create its folder with an `index.html`, add it to `vite.config.ts`, and add it to `PAGES` in `src/App.tsx`.
-
-The contact form opens the visitor's email app. It does not send anything to a server.
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`

@@ -23,8 +23,18 @@ const TILES = [
 
 export default function Accounts() {
   return (
-    <section className="pb-[clamp(88px,12vw,168px)]">
-        <div className="tiles grid-cols-1 md:grid-cols-2">
+    <section className="section-y">
+      <div className="wrap">
+        <div className="text-center">
+          <h2 className="display">Accounts, without the chasing.</h2>
+          <p className="lead mx-auto mt-6 max-w-[36rem] text-ink-2">
+            Sales, purchases, banking and stock, all posting to the same ledger.
+          </p>
+        </div>
+
+      </div>
+
+        <div className="tiles mt-16 grid-cols-1 md:mt-20 md:grid-cols-2">
           {TILES.map((tile) => (
             <div key={tile.title} className={tile.wide ? "md:col-span-2" : ""}><div className="h-full">
               <figure className="h-full overflow-hidden rounded-[28px] bg-fog text-center">

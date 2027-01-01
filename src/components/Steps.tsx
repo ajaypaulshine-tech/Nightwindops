@@ -1,7 +1,7 @@
 
 export default function Steps({ title, steps }: { title: string; steps: string[][] }) {
   return (
-    <section className="section-y">
+    <section className="section-y bg-fog">
       <div className="wrap">
         <div className="text-center">
           <h2 className="display">{title}</h2>

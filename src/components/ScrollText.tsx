@@ -6,15 +6,8 @@ function Word({ text, progress, at, step }: { text: string; progress: MotionValu
   return <motion.span style={{ color }}>{text} </motion.span>;
 }
 
-/**
- * A large statement whose words darken one after another as it is scrolled through.
- * Inside a pinned scene, pass `progress` (0 to 1) so the scene decides when that happens.
- */
-export default function ScrollText({ children, className, progress }: {
-  children: string;
-  className?: string;
-  progress?: MotionValue<number>;
-}) {
+/** A large statement whose words darken one after another as it is scrolled through. */
+export default function ScrollText({ children, className }: { children: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const still = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
@@ -23,9 +16,7 @@ export default function ScrollText({ children, className, progress }: {
 
   return (
     <p ref={ref} data-still className={className}>
-      {still
-        ? children
-        : words.map((w, i) => <Word key={i} text={w} progress={progress ?? scrollYProgress} at={i * step} step={step} />)}
+      {still ? children : words.map((w, i) => <Word key={i} text={w} progress={scrollYProgress} at={i * step} step={step} />)}
     </p>
   );
 }
