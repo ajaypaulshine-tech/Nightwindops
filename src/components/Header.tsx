@@ -6,8 +6,14 @@ import { NAV } from "../data/site";
 export default function Header({ path }: { path: string; key?: string }) {
   const [open, setOpen] = useState(false);
 
+  // The router changes pages; the menu only has to close itself when the link leads to the page already open.
+  const closeIfHere = (e: { target: EventTarget }) => {
+    const link = (e.target as Element).closest("a");
+    if (link && (link.pathname.replace(/\/$/, "") || "/") === path) setOpen(false);
+  };
+
   return (
-    <header className={`site-header sticky top-0 z-50 ${open ? "bg-white" : "bg-white/80 backdrop-blur-xl backdrop-saturate-150"}`}>
+    <header onClick={closeIfHere} className={`site-header sticky top-0 z-50 ${open ? "bg-white" : "bg-white/80 backdrop-blur-xl backdrop-saturate-150"}`}>
       <div className="mx-auto w-[calc(100%-clamp(44px,6vw,120px))] flex h-[68px] items-center justify-between">
         <Brand />
         <nav aria-label="Main" className="hidden items-center gap-5 text-[15px] lg:gap-10 lg:flex">
@@ -30,12 +36,14 @@ export default function Header({ path }: { path: string; key?: string }) {
         </button>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="wrap pt-4 pb-8 lg:hidden">
-          {NAV.map((item) => (
-            <a key={item.href} href={item.href} className="menu-item block py-2 text-[28px] font-semibold">
-              {item.label}
-            </a>
-          ))}
+        <nav id="mobile-nav" aria-label="Main" className="site-menu absolute inset-x-0 top-full h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain bg-white lg:hidden">
+          <div className="wrap pt-4 pb-8">
+            {NAV.map((item) => (
+              <a key={item.href} href={item.href} className="menu-item block py-2 text-[28px] font-semibold">
+                {item.label}
+              </a>
+            ))}
+          </div>
         </nav>
       )}
     </header>

@@ -101,23 +101,44 @@
   background: #fff;
 }
 ::view-transition-group(root) {
-  animation-duration: 0.65s;
+  animation-duration: 0.45s;
 }
 ::view-transition-old(root),
 ::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 ::view-transition-old(root) {
-  animation: page-leave 0.65s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: page-leave 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 ::view-transition-new(root) {
-  animation: page-enter 0.65s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: page-enter 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 ::view-transition-old(site-header) {
   display: none;
 }
 ::view-transition-new(site-header) {
   animation: none;
+}
+/* From the phone menu: the old page is already hidden behind it, so only the menu fades, straight onto the new page */
+.site-menu {
+  view-transition-name: site-menu;
+}
+[data-from-menu]::view-transition-old(root) {
+  display: none;
+}
+[data-from-menu]::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(site-menu) {
+  animation: menu-leave 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes menu-leave {
+  to { opacity: 0; }
+}
+@media (width < 64rem) {
+  html:has(#mobile-nav) {
+    overflow: hidden;
+  }
 }
 @keyframes page-leave {
   to { transform: translateY(-32px); }

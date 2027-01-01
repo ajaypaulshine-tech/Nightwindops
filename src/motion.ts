@@ -30,14 +30,15 @@ export function usePageMotion(visit: number) {
     const targets = all.filter((el) => el.dataset.rise || (!el.closest("[data-still]") && !insideAnother(el)));
     targets.forEach((el) => el.setAttribute("data-wait", ""));
 
-    // After a page change, let the old page dissolve before the new words arrive.
-    const begun = performance.now();
-    const hold = visit ? 360 : 0;
+    // After a page change, let the old page dissolve completely before the new words arrive.
+    const turning = () => "turning" in document.documentElement.dataset;
+    // Blurring large text stutters on phones, so titles there simply rise.
+    const small = window.matchMedia("(max-width: 1023px)").matches;
 
     const observer = new IntersectionObserver(
       (entries) => {
         let order = 0;
-        const wait = performance.now() - begun < 400 ? hold : 0;
+        const wait = turning() ? 450 : 0;
         for (const { target, isIntersecting, boundingClientRect } of entries) {
           const passed = boundingClientRect.bottom < 0;
           if (!isIntersecting && !passed) continue;
@@ -45,7 +46,7 @@ export function usePageMotion(visit: number) {
           observer.unobserve(el);
           el.removeAttribute("data-wait");
           if (passed) continue;
-          const kind = KINDS[el.dataset.rise || (/^H[12]$/.test(el.tagName) ? "title" : "rise")] ?? KINDS.rise;
+          const kind = KINDS[el.dataset.rise || (/^H[12]$/.test(el.tagName) && !small ? "title" : "rise")] ?? KINDS.rise;
           const delay = wait + (el.dataset.delay ? Number(el.dataset.delay) : Math.min(order++ * 80, 560));
           el.animate([kind.from, { opacity: 1, transform: "none", filter: "none" }], {
             duration: kind.ms,

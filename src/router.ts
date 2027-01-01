@@ -9,6 +9,10 @@ function swap(update: () => void) {
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (calm || !document.startViewTransition) return update();
   const root = document.documentElement;
+  // On a phone the open menu covers the old page, so the menu itself dissolves into the new one.
+  const menu = document.getElementById("mobile-nav");
+  if (menu?.offsetParent) root.dataset.fromMenu = "";
+  else delete root.dataset.fromMenu;
   const transition = document.startViewTransition(() => {
     root.dataset.turning = "";
     update();
